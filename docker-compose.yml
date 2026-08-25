@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: renova
+      POSTGRES_PASSWORD: renova
+      POSTGRES_DB: renova
+    volumes:
+      - renova_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  renova_db_data:
